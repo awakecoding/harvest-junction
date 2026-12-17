@@ -1,0 +1,25 @@
+[package]
+name = "harvest-junction"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[lib]
+path = "engine/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+turso_core = { version = "0.8.4", default-features = false, features = ["fs", "pure-rust-crypto", "time", "uuid", "json"] }
+wasm-bindgen = "0.2.130"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = "debuginfo"
+
+[profile.dev]
+debug = 0

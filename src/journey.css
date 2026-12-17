@@ -1,0 +1,235 @@
+/* The level badge is part of the village sign, including in portrait. */
+.brand { gap: 5px; padding-right: 6px; flex-shrink: 1; }
+.brand.compact .village-name { font-size: min(1em, 3.2vw); }
+.brand .level-no { flex-shrink: 0; }
+.brand .level-no, .star-bank {
+  font: 400 21px/1 var(--headline); color: #532d17;
+  display: flex; align-items: center; gap: 4px; background: #ffdb61;
+  border: 2px solid #663d1d; border-radius: 15px; text-shadow: none;
+  padding: 6px 9px; box-shadow: inset 0 2px #fff5a4, inset 0 -3px #eda742;
+}
+.brand .level-no small { font: inherit; font-size: 15px; }
+.prompt span { text-align: left; line-height: 1.12; }
+.prompt span i { display: none; font-style: normal; }
+.prompt span small { display: block; font-size: 12px; color: #884918; }
+.nav.map { background: linear-gradient(#fcffc3, #b2db78); }
+.nav.map span { background: #316034; }
+.star-bank { margin-left: auto; padding-block: 1px 3px; }
+.star-bank .icon { margin-right: 3px; }
+.quick { margin-bottom: 16px; }
+.journey-link { margin: 0 0 5px; line-height: 1.2; }
+.county-caption, .mission-reward, .price, .up-next { display: flex; align-items: center; gap: 8px; }
+.county-caption { color: var(--green); font-size: 15px; font-weight: 1000; }
+.county-caption .icon { width: 29px; height: 29px; }
+.road {
+  list-style: none; padding: 0; margin: 14px 0 20px; display: flex;
+  align-items: center; justify-content: space-between; position: relative; isolation: isolate;
+}
+.road::before { content: ''; background: #bd8850; height: 5px; position: absolute; left: 2px; right: 2px; z-index: -1; }
+.road li {
+  width: 8.2%; aspect-ratio: 1; background: #f1cc85; border: 2px solid #98663b; border-radius: 50%;
+  box-shadow: 0 2px #aa6934; display: grid; place-items: center;
+}
+.road li.current { background: #fff387; border-color: #825121; transform: scale(1.22); box-shadow: 0 2px #895129, inset 0 0 0 2px #f3b015; }
+.road li.current:empty::after { content: ''; width: 52%; aspect-ratio: 1; border-radius: 50%; background: var(--green); }
+.road li.past { background: #308064; color: white; border-color: #174a37; }
+.road li .icon { width: 90%; height: 90%; }
+.mission { padding: 14px 0; border-block: 2px dashed #d7a563; }
+.mission h3 { color: #1d5a40; font-size: 25px; margin-bottom: 6px; }
+.mission progress {
+  height: 15px; width: 100%; border-radius: 9px; border: 0; color: #358756;
+  accent-color: #358756; background-color: #edd18d;
+}
+.mission progress::-webkit-progress-bar { background: #edd18d; border-radius: 9px; }
+.mission progress::-webkit-progress-value { background: #358756; border-radius: 9px; }
+.price { justify-content: space-between; font-weight: 1000; margin-block: 9px; }
+.mission > button { width: 100%; margin: 12px 0 14px; }
+.mission-reward { justify-content: center; color: #714023; }
+.up-next { margin-top: 14px; color: #734322; font-size: 13px; }
+.up-next .icon { width: 45px; height: 45px; }
+.up-next strong { display: block; color: var(--ink); font-size: 16px; }
+.pages .footnote { margin: 15px 0 0; font-size: 14px; text-align: center; }
+
+/* Open the two-page railway atlas over the field book. */
+.atlas-open #sheet {
+  --margin-y: max(16px, env(safe-area-inset-top));
+  width: min(1130px, calc(100% - var(--left) - var(--right)));
+  height: min(780px, calc(100% - var(--margin-y) - var(--bottom))); max-height: none;
+  inset: var(--margin-y) var(--right) var(--bottom) var(--left); margin: auto;
+  transform: none; border: 3px solid var(--edge); border-radius: 26px; padding: 0;
+}
+.atlas-open #shade { background: #0e342c9e; }
+.journey-tab {
+  min-width: 46px; margin-left: auto; font: 400 19px var(--headline); border-radius: 14px;
+  padding: 6px 12px; min-height: 44px; color: #563519; background: #ffdb74;
+  border: 2px solid #7b4a23; box-shadow: inset 0 -3px #e9a345;
+}
+.trade-layout { display: grid; grid-template-columns: minmax(0, 1fr) min(40%, 397px); min-height: 0; flex: 1; }
+.atlas {
+  display: flex; flex-direction: column; gap: 9px; align-items: stretch; justify-content: center;
+  background: #ecc282; padding: 13px 17px; min-width: 0; overflow: auto;
+  box-shadow: inset -7px 0 14px #75401e38;
+}
+.county-pager, .map-footer, .shop-sign, .market header, .market header > span {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.county-pager { text-align: center; }
+.county-pager h3 { font-size: 25px; }
+.county-pager span { font-size: 14px; color: #653f25; }
+.county-pager button {
+  width: 47px; height: 47px; background: #fff1c5; border: 2px solid #805125;
+  border-radius: 50%; box-shadow: inset 0 -4px #efb754, 0 2px #8b4c24;
+}
+.map-prev .icon { transform: rotate(180deg); }
+.county-pager button:disabled { opacity: .46; }
+.map-footer { min-height: 48px; justify-content: center; text-align: center; gap: 10px; }
+.map-footer .amount { gap: 4px; }
+.map-board {
+  position: relative; isolation: isolate; border-radius: 19px; border: 3px solid #90623d;
+  aspect-ratio: 4/3; width: 100%; align-self: center; flex: none; max-width: min(690px, calc((100dvh - 265px) * 1.33));
+  overflow: hidden; box-shadow: 0 3px #ffdb98;
+}
+.county-art { display: block; width: 100%; height: 100%; position: absolute; inset: 0; background: #b4ce80; }
+.derelict { opacity: .75; filter: grayscale(.83); }
+.railway { opacity: .3; }
+.railway.open { opacity: .93; }
+.railway.chosen.open path:first-child { stroke: #a54524; }
+.railway .car { animation: freight 7s linear infinite; }
+.railway.chosen .car { animation-duration: 4s; }
+@keyframes freight { to { stroke-dashoffset: -300; } }
+.town-pin {
+  position: absolute; min-height: 48px; height: 22%; min-width: 60px; line-height: 1;
+  align-items: flex-end; transform: translate(-50%, -55%); z-index: 1;
+}
+.town-pin span {
+  background: var(--green); color: white; border: 2px solid #fff7cb;
+  border-radius: 20px; padding: 4px 8px 5px 2px; box-shadow: 0 3px 0 #56311c7d;
+  font-size: clamp(12px, 1.34vw, 16px); font-weight: 1000;
+  display: flex; align-items: center; gap: 2px;
+}
+.town-pin .icon { width: 2em; height: 2em; margin-block: -6px; }
+.town-pin.shut span { background: #695443; }
+.town-pin[aria-pressed=true] span { color: #4f321b; background: #ffe171; border-color: #864426; }
+.town-pin.hub { top: 55%; left: 50%; }
+.town-pin.hub span { background: #97442c; }
+.market { padding: 16px 17px 20px; }
+.shop-sign { justify-content: flex-start; margin-bottom: 9px; gap: 9px; }
+.shop-sign > .icon { width: 54px; height: 54px; }
+.shop-sign h3 { font-size: 25px; color: var(--green); }
+.shop-sign span { font-size: 14px; }
+.closed-route { text-align: center; padding: 24px 10px; }
+.closed-route .icon { width: 57px; height: 57px; }
+.closed-route h3 { margin-block: 8px; }
+.deal, .crew { border-top: 2px dashed #d5a264; display: grid; gap: 8px; padding-block: 13px; }
+.market header { flex-wrap: wrap; }
+.market header h3 { font-size: 18px; }
+.market header > span { font-size: 15px; font-weight: 1000; }
+.crew p { margin: 0; font-size: 14px; }
+.atlas-open #notice { top: auto; bottom: calc(var(--bottom) + 10px); }
+#promotion {
+  position: absolute; z-index: 7; left: 50%; top: calc(var(--top) + 60px);
+  transform: translateX(-50%) scale(.92); padding: 7px 18px 7px 7px; background: #fff4be;
+  color: #6d3518; box-shadow: 0 4px #8e4a24, 0 7px 15px #5327184d; border: 3px solid #83441c;
+  pointer-events: none; border-radius: 23px; align-items: center; display: flex; gap: 5px;
+  text-align: center; font-size: 14px; opacity: 0; transition: opacity .21s, transform .32s cubic-bezier(.21,.85,.24,1);
+}
+#promotion .icon { width: 44px; height: 44px; }
+#promotion strong { display: block; font: 400 21px/1.15 var(--headline); color: #1a6548; }
+#promotion.show { opacity: 1; transform: translateX(-50%) scale(1); }
+#promotion.show ~ #notice { opacity: 0; }
+#game.docked #promotion { left: calc((100% - var(--panel)) / 2); top: auto; bottom: calc(var(--ground) + 40px); }
+@media (max-width: 1010px) {
+  .brand { gap: 3px; }
+  .brand .level-no { font-size: 18px; }
+  :root { --side-gap: 7px; }
+  .atlas { padding: 9px; }
+  .market { padding-inline: 12px; }
+  .trade-layout { grid-template-columns: minmax(0, 1fr) min(43%, 355px); }
+}
+@media (max-width: 849px) and (min-height: 541px) {
+  .atlas-open #sheet {
+    width: min(600px, 100%); height: calc(100% - env(safe-area-inset-top));
+    inset: env(safe-area-inset-top) 0 0; border-radius: 19px 19px 0 0; margin-bottom: 0;
+  }
+  .trade-layout { display: flex; flex-direction: column; overflow: auto; padding-bottom: env(safe-area-inset-bottom); }
+  .atlas { flex: none; padding: 6px 9px; gap: 5px; overflow: visible; }
+  .market { overflow: visible; padding: 10px 16px 20px; }
+  .map-board { max-width: min(100%, 530px); }
+  .map-footer { min-height: 25px; font-size: 14px; }
+  .county-pager h3 { font-size: 20px; }
+  .county-pager span { font-size: 13px; }
+  .map-footer .go { min-height: 44px; padding: 4px 11px; font-size: 16px; }
+  .shop-sign > .icon { width: 46px; height: 46px; }
+  .deal, .crew { padding-block: 10px; }
+  .town-pin span { font-size: clamp(11px, 2.9vw, 14px); }
+  .town-pin .icon { width: 1.6em; height: 1.6em; }
+  #promotion { width: max-content; max-width: 89%; }
+}
+@media (min-width: 740px) and (max-width: 850px) {
+  :root { --tab: 58px; --seeds: 49px; --side-gap: 5px; }
+  .nav span { padding-inline: 3px; }
+}
+@media (max-width: 739px) and (min-height: 541px) {
+  :root { --tab: clamp(47px, 13.2vw, 65px); }
+  .nav { margin-inline: clamp(1px, .98vw, 7px); }
+  .nav span { font-size: 14px; }
+  .seeds { margin-inline: max(2px, 50% - 161px); }
+  .brand .level-no { padding: 5px 7px; }
+  #promotion { top: var(--top); }
+}
+@media (max-width: 610px) {
+  .brand .village-name { display: none; }
+  .brand { background: #206151; border: 2px solid #ffefb0; box-shadow: 0 3px #60401b; margin-left: 0; padding: 0 2px; border-radius: 24px; min-height: 44px; }
+  .brand .icon { width: 39px; height: 39px; margin: 0 0 0 -6px; }
+  .brand .level-no { padding: 5px 6px; font-size: 17px; gap: 2px; }
+  .brand .level-no small { font-size: 12px; }
+  .resource .amount { min-width: 58px; }
+  .resource .amount .icon { width: 31px; height: 31px; }
+  .resource { font-size: 15px; }
+  .prompt span { max-width: 29vw; }
+  .atlas-open .sheet-head { gap: 7px; }
+  .atlas-open .sheet-head h2 { font-size: 23px; }
+}
+@media (max-width: 440px) {
+  .brand.compact .icon { display: none; }
+  #top { gap: 5px; }
+  .wallet { gap: 8px; }
+}
+@media (max-width: 380px) {
+  .brand .icon { display: none; }
+  .brand .level-no { padding-inline: 4px; }
+  .nav { margin-inline: 1.5px; }
+  .nav span { font-size: 12px; }
+  .resource .amount { min-width: 50px; padding-right: 4px; }
+  .resource .amount .icon { width: 26px; height: 26px; }
+  .resource { font-size: 14px; }
+  .map-footer { flex-wrap: wrap; gap: 3px; }
+  .town-pin span { padding-inline: 5px; max-width: 90px; }
+  .town-pin span .icon { display: none; }
+  .journey-tab { font-size: 16px; padding-inline: 6px; }
+}
+@media (max-height: 540px) {
+  :root { --tab: clamp(47px, 6.75vw, 57px); --side-gap: 4px; }
+  .prompt span { max-width: 32vw; }
+  .prompt span i { display: inline; }
+  .atlas-open #sheet {
+    width: auto; inset: var(--top) var(--right) var(--bottom) var(--left); height: auto;
+    border-radius: 16px;
+  }
+  .atlas-open .sheet-head { padding-block: 3px; }
+  .atlas-open .sheet-head h2 { font-size: 23px; }
+  .trade-layout { grid-template-columns: 51% 49%; }
+  .map-board { max-width: min(100%, 360px); }
+  .atlas { justify-content: flex-start; padding: 5px 7px; gap: 3px; }
+  .map-footer { min-height: 24px; font-size: 13px; }
+  .town-pin span { max-width: 84px; font-size: 11px; padding-inline: 5px; }
+  .town-pin span .icon { display: none; }
+  .county-pager h3 { font-size: 17px; }
+  .county-pager span { font-size: 12px; }
+  .county-pager button { width: 44px; height: 44px; }
+  #promotion { top: var(--top); font-size: 12px; }
+}
+@media (max-height: 540px) and (max-width: 750px) {
+  .seeds { gap: 3px; padding-inline: 3px; }
+  #lower { gap: 3px; }
+}

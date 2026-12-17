@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T18:50:00Z",
+  "title": "Design System: Harvest Junction",
+  "extensions": {
+    "colorMeta": {
+      "route-green": { "role": "primary", "displayName": "Working railhead", "tonalRamp": ["#092e25","#103f37","#165949","#216754","#268472","#54b79a","#9bddae","#d2eace"] },
+      "county-paper": { "role": "neutral", "displayName": "County atlas", "tonalRamp": ["#4f321b","#653f25","#805125","#98663b","#bd8850","#ecc282","#f1cc85","#fff1c5"] },
+      "seal-gold": { "role": "secondary", "displayName": "Council seal", "tonalRamp": ["#532d17","#663d1d","#895129","#bd8850","#eda742","#ffdb61","#ffe171","#fff5a4"] },
+      "primary": { "role": "primary", "displayName": "Station green", "tonalRamp": ["#032114","#09402a","#135736","#1d7046","#268052","#50ac79","#a7dbb6","#e3f6e9"] },
+      "secondary": { "role": "secondary", "displayName": "Honey", "tonalRamp": ["#342009","#603810","#85490d","#ba7115","#e6a337","#ffca57","#ffdc7b","#fff4cd"] },
+      "signal": { "role": "tertiary", "displayName": "Cherry", "tonalRamp": ["#300d09","#591811","#862018","#a82d23","#c63229","#ee6a52","#f8a598","#ffebe6"] },
+      "ink": { "role": "neutral", "displayName": "Brown ink", "tonalRamp": ["#2c1b13","#4c3021","#644431","#805c43","#9e7962","#c2a087","#dfc1ae","#f6e9e2"] },
+      "edge": { "role": "neutral", "displayName": "Chestnut rim", "tonalRamp": ["#311c0e","#492b18","#643a21","#7f4f2e","#a76b3d","#c59264","#e5bd99","#fff0df"] },
+      "paper": { "role": "neutral", "displayName": "Butter paper", "tonalRamp": ["#302819","#51402a","#735b38","#907549","#ac905f","#cba974","#e4c894","#fff3d2"] }
+    },
+    "shadows": [
+      { "name": "action-lip", "value": "inset 0 3px #6bc088, inset 0 -3px #1e653d, 0 3px #15492d", "purpose": "Show the pressable edge." },
+      { "name": "paper", "value": "inset 0 3px #ffffeb, inset 0 -5px #e5b569, 0 5px #934f29, 0 14px 29px #37291a57", "purpose": "Separate the field book from the valley." }
+    ],
+    "motion": [{ "name": "open-sheet", "value": ".23s cubic-bezier(.2,.9,.2,1)", "purpose": "Bring a book into reach." }, { "name": "promotion", "value": ".32s cubic-bezier(.21,.85,.24,1)", "purpose": "Show a level gain without interrupting input." }],
+    "breakpoints": [{ "name": "dock-min-width", "value": "900px" }, { "name": "dock-min-height", "value": "650px" }, { "name": "short-max-height", "value": "540px" }, { "name": "stack-max-width", "value": "739px" }, { "name": "atlas-stack", "value": "849px" }]
+  },
+  "components": [
+    {
+      "name": "Trading town", "kind": "nav", "refersTo": "route-pin",
+      "description": "Connected town on the county map.",
+      "html": "<button class=\"ds-pin\">Maple Falls</button>",
+      "css": ".ds-pin{min-height:48px;border-radius:20px;border:2px solid #fff7cb;background:#165949;color:#fff;font:1000 16px Nunito,sans-serif;padding:6px 12px;box-shadow:0 3px #56311c7d}.ds-pin:hover{filter:brightness(1.065)}.ds-pin:focus-visible{outline:4px solid #112d3b}.ds-pin:active{background:#ffe171;color:#4f321b}"
+    },
+    {
+      "name": "Level seal", "kind": "chip", "refersTo": "level-badge",
+      "description": "Persistent progress attached to the Harvest Junction sign.",
+      "html": "<button class=\"ds-level\">Lv 742</button>",
+      "css": ".ds-level{min-height:44px;border-radius:15px;border:2px solid #663d1d;background:#ffdb61;color:#532d17;font:400 21px 'Lilita One',sans-serif;padding:6px 9px;box-shadow:inset 0 2px #fff5a4,inset 0 -3px #eda742}.ds-level:hover{filter:brightness(1.065)}.ds-level:focus-visible{outline:4px solid #112d3b}.ds-level:active{translate:0 3px}"
+    },
+    {
+      "name": "Delivery", "kind": "button", "refersTo": "button-primary",
+      "description": "Act when all ingredients are ready.",
+      "html": "<button class=\"ds-go\">Send to Pip</button>",
+      "css": ".ds-go{background:#268052;border:2px solid #19462f;border-radius:15px;color:white;font:400 19px 'Lilita One',sans-serif;min-height:47px;padding:8px 12px;box-shadow:inset 0 3px #6bc088,inset 0 -3px #1e653d,0 3px #15492d}.ds-go:hover{filter:brightness(1.065)}.ds-go:focus-visible{outline:4px solid #112d3b;outline-offset:3px}.ds-go:active{translate:0 3px}"
+    },
+    {
+      "name": "Ingredient link", "kind": "button", "refersTo": "button-secondary",
+      "description": "Find the missing supply.",
+      "html": "<button class=\"ds-link\">Feed hens</button>",
+      "css": ".ds-link{background:#ffdc7b;color:#67361e;border:2px solid #ac6229;border-radius:15px;padding:8px 12px;min-height:47px;font:900 16px Nunito,sans-serif;box-shadow:inset 0 3px #ffedb3,inset 0 -3px #f1ba50,0 2px #995126}.ds-link:hover{filter:brightness(1.065)}.ds-link:focus-visible{outline:4px solid #112d3b}.ds-link:active{translate:0 3px}"
+    },
+    {
+      "name": "Field book", "kind": "custom", "refersTo": "book",
+      "description": "View the town's work without losing the map.",
+      "html": "<div class=\"ds-pages\"><h2>Orders</h2><p>Tap an ingredient to find it.</p></div>",
+      "css": ".ds-pages{overflow:hidden;background:#fff3d2;border:3px solid #643a21;border-radius:28px;box-shadow:0 5px #934f29;color:#4c3021}.ds-pages h2{font:400 31px 'Lilita One',sans-serif;background:#216754;color:#fff5d5;margin:0;padding:11px 21px}.ds-pages p{font:800 15px Nunito,sans-serif;margin:14px 19px 20px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A pop-up book on a model railway",
+    "overview": "The village is the board. The controls are painted objects that belong beside the miniature buildings.",
+    "keyCharacteristics": ["Legible silhouettes", "Small groups of thumb controls", "Rewards anchored in the world"],
+    "dos": ["Keep a tap alternative for gestures and preserve keyboard focus.", "Honor reduced motion without losing readiness or progress feedback."],
+    "donts": ["Don't use a loading screen as a lobby or hide the field behind a tutorial."]
+  }
+}

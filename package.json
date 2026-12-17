@@ -1,0 +1,28 @@
+{
+  "name": "harvest-junction",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "cargo build --locked --release --target wasm32-unknown-unknown --target-dir target && wasm-bindgen --target web --remove-name-section --out-dir src/pkg --out-name village target/wasm32-unknown-unknown/release/harvest_junction.wasm",
+    "dev": "npm run wasm && vite --host 127.0.0.1",
+    "build": "npm run wasm && tsc --noEmit && vite build && node scripts/finish.mjs",
+    "portable": "npm run build && node scripts/portable.mjs",
+    "test": "cargo test --locked && npm run wasm && vitest run",
+    "preview": "node scripts/serve.mjs",
+    "playtest": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "5.3.1",
+    "@fontsource/lilita-one": "5.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "@types/node": "^22.0.0",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.3",
+    "vite": "7.2.2",
+    "vitest": "3.2.4"
+  }
+}
