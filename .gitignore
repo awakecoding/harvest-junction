@@ -1,0 +1,9 @@
+/node_modules
+/dist
+/portable
+/target
+/src/pkg
+/test-results
+/test-artifacts
+/playwright-report
+/testagent
