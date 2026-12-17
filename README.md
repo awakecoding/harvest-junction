@@ -1,36 +1,22 @@
 # Harvest Junction
 
+[**Play Harvest Junction**](https://awakecoding.github.io/harvest-junction/)
+
 Rebuild Harvest Junction, trade with neighboring towns and extend your railway
 into new counties. The numbered journey continues after the Clover Fair.
 Your home, upgrades, inventory and existing trade links stay in place.
 Single-player, no ads, energy meter, account or purchases.
 
-## Play the included release
+## Play on iPad or phone
 
-**Computer:** open `Harvest Junction.html` directly in a recent desktop browser.
-Everything is embedded, including the database engine. If your browser
-restricts local file storage, run the server below instead.
+Open the play link in Safari. To install on iPad or iPhone, use **Share >
+Add to Home Screen**, enable **Open as Web App** and tap **Add**. Launch
+from the icon while online once so the game can cache its files. You can
+then play offline without a computer or database server.
 
-**Tablet or phone:** put the computer and device on the same trusted Wi-Fi.
-With Node.js 22+ installed, extract the ZIP, open a terminal in the folder
-containing this README, and run:
-
-```powershell
-node scripts\serve.mjs --lan
-```
-
-Open the printed Wi-Fi address (not `127.0.0.1`) in Safari or Chrome on the
-device. Keep the terminal open. `--lan` makes the game assets accessible to
-other devices on that network; the server does not hold your save. Omit
-`--lan` for computer-only use. Stop with Ctrl+C. Set `$env:PORT` if port
-4391 is occupied. No npm install or Rust toolchain is needed to serve the
-included `dist` build.
-
-**Installable web app:** serve the contents of `dist` on a static HTTPS
-origin with the `.wasm` MIME type `application/wasm`. In iOS Safari use
-Share > Add to Home Screen. Load online once and let the service worker finish
-caching. Offline reload requires HTTPS or localhost, not an ordinary Wi-Fi
-HTTP address. This is a mobile browser game, not an App Store binary.
+The installed app and a Safari tab have separate saves. To continue an
+existing town, use **Settings > Download town file** in the original game,
+then **Settings > Restore a town file** in the installed app.
 
 ## Your first trip
 
@@ -142,6 +128,19 @@ creates `portable\Harvest Junction.html`. `npm run preview` serves the static si
 at `http://127.0.0.1:4391/`. A rebuild of the Rust module is needed after
 editing `engine` during development (`npm run wasm`). The generated bindings
 are not required in the source tree.
+
+For a local tablet preview on trusted Wi-Fi, run `node scripts\serve.mjs --lan`
+after building and open the printed Wi-Fi address. Offline relaunch requires
+HTTPS or localhost, not an ordinary Wi-Fi HTTP address.
+
+## Publishing
+
+Every push to `master` runs the [Pages workflow](.github/workflows/pages.yml).
+It tests the Rust engine and WebAssembly bindings, builds the game from
+source and deploys only `dist` to GitHub Pages. Generated assets aren't
+committed. Keep **Settings > Pages > Source** set to **GitHub Actions**.
+When upgrading `wasm-bindgen`, update the workflow's CLI version and archive
+checksum together with `Cargo.lock`.
 
 ## What was checked
 
